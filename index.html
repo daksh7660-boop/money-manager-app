@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Money Manager</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>💰 Money Manager</h1>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container">
+
+    <!-- SUMMARY -->
+    <section class="summary">
+      <div class="card income">
+        <h3>Income</h3>
+        <p id="income">₹0</p>
+      </div>
+
+      <div class="card expense">
+        <h3>Expense</h3>
+        <p id="expense">₹0</p>
+      </div>
+
+      <div class="card balance">
+        <h3>Balance</h3>
+        <p id="balance">₹0</p>
+      </div>
+    </section>
+
+    <!-- ADD BUTTON -->
+    <button id="addBtn">+ Add Transaction</button>
+
+    <!-- TABLE -->
+    <section class="transactions">
+      <h2>Transaction History</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Category</th>
+            <th>Sub-Category</th>
+            <th>Description</th>
+            <th>Amount</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody id="transactionList"></tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <!-- POPUP FORM -->
+  <div id="popup" class="popup hidden">
+
+    <div class="popup-content">
+      <h2>Add Transaction</h2>
+
+      <form id="transactionForm">
+
+        <!-- Amount -->
+        <input type="number" id="amount" placeholder="Enter Amount">
+        <small class="error" id="amountError"></small>
+
+        <!-- Date -->
+        <input type="date" id="date">
+        <small class="error" id="dateError"></small>
+
+        <!-- Category -->
+        <div>
+          <label>
+            <input type="radio" name="category" value="Income"> Income
+          </label>
+
+          <label>
+            <input type="radio" name="category" value="Expense"> Expense
+          </label>
+        </div>
+        <small class="error" id="categoryError"></small>
+
+        <!-- Subcategory -->
+        <select id="subcategory">
+          <option value="">Select Subcategory</option>
+          <option>Salary</option>
+          <option>Bonus</option>
+          <option>Food</option>
+          <option>Rent</option>
+          <option>Shopping</option>
+        </select>
+        <small class="error" id="subcategoryError"></small>
+
+        <!-- Description -->
+        <input type="text" id="description" placeholder="Description">
+        <small class="error" id="descError"></small>
+
+        <!-- Buttons -->
+        <button type="submit">Save</button>
+        <button type="button" id="closeBtn">Cancel</button>
+
+      </form>
+    </div>
+
+  </div>
+
+  <!-- JS -->
+  <script src="js/app.js"></script>
+
+</body>
+</html>
